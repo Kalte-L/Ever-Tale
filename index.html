@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網頁遊戲開發中</title>
+  <style>
+    body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #1a1a2e; color: #fff; font-family: sans-serif; user-select: none; }
+    #target { width: 80px; height: 80px; background: #e94560; border-radius: 50%; position: absolute; cursor: pointer; transition: 0.1s; }
+    #hud { position: fixed; top: 20px; font-size: 24px; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="hud">分數: <span id="score">0</span>（正式內容建置中）</div>
+  <div id="target"></div>
+  <script>
+    let score = 0;
+    const target = document.getElementById('target');
+    const scoreEl = document.getElementById('score');
+    function move() {
+      target.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+      target.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+    }
+    target.addEventListener('pointerdown', () => {
+      score++;
+      scoreEl.textContent = score;
+      move();
+    });
+    move();
+  </script>
+</body>
+</html>
