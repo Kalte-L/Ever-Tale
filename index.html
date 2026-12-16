@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-dark: #0f172a;
-      --panel-bg: rgba(15, 23, 42, 0.88);
+      --panel-bg: rgba(15, 23, 42, 0.9);
       --panel-border: rgba(148, 163, 184, 0.25);
       --accent-zhou: #38bdf8;
       --accent-shen: #fb7185;
@@ -20,53 +20,63 @@
 
     #app { width: 100%; height: 100%; position: relative; overflow: hidden; }
 
-    /* STEP 01 開局設定畫面 */
+    /* STEP 01 開局設定畫面（含選擇介面背景圖） */
     #setup-screen {
       position: absolute; inset: 0; z-index: 20;
-      background: radial-gradient(circle at top right, #1e293b, #0f172a 70%);
+      background-color: #0f172a;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.75)), url('images/bg_select.png');
+      background-size: cover;
+      background-position: center;
       display: flex; justify-content: center; align-items: center; padding: 20px; overflow-y: auto;
     }
     .setup-card {
-      background: rgba(30, 41, 59, 0.9); border: 1px solid var(--panel-border);
-      border-radius: 16px; max-width: 740px; width: 100%; padding: 28px 32px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5); backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--panel-border);
+      border-radius: 16px; max-width: 680px; width: 100%; padding: 26px 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6); backdrop-filter: blur(12px);
     }
-    .setup-header { border-bottom: 1px solid var(--panel-border); padding-bottom: 14px; margin-bottom: 20px; }
-    .setup-header h1 { font-size: 22px; letter-spacing: 1px; color: #e2e8f0; }
+    .setup-header { border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; margin-bottom: 18px; }
+    .setup-header h1 { font-size: 21px; letter-spacing: 1px; color: #e2e8f0; }
     .setup-header p { font-size: 13px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 13px; color: #cbd5e1; font-weight: 600; }
     input, select {
-      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none;
     }
     input:focus, select:focus { border-color: #60a5fa; }
 
-    /* 角色選擇卡片 */
-    .char-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+    /* 純圖片角色選擇卡片（移除文字介紹） */
+    .char-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0; }
     .char-option {
-      border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 14px;
-      cursor: pointer; transition: 0.2s; background: rgba(15, 23, 42, 0.5);
-      display: flex; gap: 12px; align-items: flex-start;
+      border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 14px; padding: 12px;
+      cursor: pointer; transition: 0.22s; background: rgba(15, 23, 42, 0.6);
+      display: flex; flex-direction: column; align-items: center; overflow: hidden;
     }
-    .char-option:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.4); }
-    .char-option.active-zhou { border-color: var(--accent-zhou); background: rgba(56, 189, 248, 0.12); }
-    .char-option.active-shen { border-color: var(--accent-shen); background: rgba(251, 113, 133, 0.12); }
-    .char-avatar {
-      width: 60px; height: 60px; border-radius: 10px; object-fit: cover; object-position: top center;
-      background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0;
+    .char-option:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.45); }
+    .char-option.active-zhou { border-color: var(--accent-zhou); background: rgba(56, 189, 248, 0.15); box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
+    .char-option.active-shen { border-color: var(--accent-shen); background: rgba(251, 113, 133, 0.15); box-shadow: 0 0 20px rgba(251, 113, 133, 0.2); }
+
+    .char-portrait-box {
+      width: 100%; height: 220px; border-radius: 10px; overflow: hidden;
+      background: radial-gradient(circle at center, rgba(51, 65, 85, 0.5), rgba(15, 23, 42, 0.8));
+      display: flex; justify-content: center; align-items: flex-start;
     }
-    .char-info { flex: 1; }
-    .char-option h3 { font-size: 16px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
-    .char-tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.1); }
-    .char-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 6px; }
+    .char-portrait-box img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .char-name-bar {
+      width: 100%; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px;
+    }
+    .char-name-bar span.name { font-size: 16px; font-weight: bold; letter-spacing: 1px; }
+    .char-tag { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,0.12); color: #e2e8f0; }
 
     .notice-box {
       background: rgba(250, 204, 21, 0.1); border-left: 3px solid #facc15;
-      padding: 10px 12px; font-size: 12px; color: #fef08a; border-radius: 4px; margin: 14px 0 20px; line-height: 1.5;
+      padding: 10px 12px; font-size: 12px; color: #fef08a; border-radius: 4px; margin: 14px 0 18px; line-height: 1.5;
     }
 
     .btn-start {
@@ -79,19 +89,19 @@
     /* 視覺小說主畫面 */
     #vn-screen { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: space-between; }
 
-    /* 動態場景背景 */
-    .scene-bg { position: absolute; inset: 0; z-index: 1; transition: background 0.8s ease; }
-    .bg-classroom { background: linear-gradient(180deg, #1e293b 0%, #334155 55%, #1e1b18 100%); }
-    .bg-classroom::after {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
+    /* 動態場景背景（支援教室與咖啡廳背景圖 + 保底漸層） */
+    .scene-bg {
+      position: absolute; inset: 0; z-index: 1;
+      background-size: cover; background-position: center;
+      transition: background-image 0.6s ease;
     }
-    .bg-cafe { background: linear-gradient(180deg, #451a03 0%, #78350f 45%, #291d18 100%); }
-    .bg-cafe::after {
-      content: ""; position: absolute; top: 8%; right: 12%; width: 260px; height: 260px;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.18), transparent 70%);
-      border-radius: 50%;
+    .bg-classroom {
+      background-color: #1e293b;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('images/bg_classroom.png');
+    }
+    .bg-cafe {
+      background-color: #451a03;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('images/bg_cafe.png');
     }
 
     /* 頂部狀態列 */
@@ -114,25 +124,45 @@
     }
     .icon-btn:hover { background: rgba(51, 65, 85, 0.9); }
 
-    /* 中央角色立繪舞台 */
+    /* 中央角色立繪舞台（針對 1080x1920 直式全身圖調整：下移並對齊頭頂） */
     .character-stage {
-      position: relative; z-index: 5; flex: 1; display: flex; justify-content: center; align-items: flex-end;
-      pointer-events: none; overflow: hidden;
+      position: absolute;
+      top: 56px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      pointer-events: none;
+      overflow: hidden;
     }
     .sprite-wrapper {
-      height: 80vh; max-height: 720px; display: flex; justify-content: center; align-items: flex-end;
-      transform: translateY(16px); transition: transform 0.3s ease;
+      height: 112vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transform: translateY(12px);
+      transition: transform 0.3s ease;
       filter: drop-shadow(0 14px 28px rgba(0,0,0,0.65));
     }
     .sprite-wrapper img {
-      height: 100%; width: auto; max-width: 92vw; object-fit: contain; object-position: bottom center;
-      user-select: none; -webkit-user-drag: none;
+      height: 100%;
+      width: auto;
+      max-width: 96vw;
+      object-fit: contain;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
     }
-    .sprite-speaking { transform: translateY(8px) scale(1.015); }
+    .sprite-speaking {
+      transform: translateY(4px) scale(1.015);
+    }
 
     /* 底部視覺小說對話框 */
     .dialogue-container {
-      position: relative; z-index: 15; padding: 0 24px 22px; max-width: 960px; width: 100%; margin: 0 auto;
+      position: relative; z-index: 15; padding: 0 24px 22px; max-width: 960px; width: 100%; margin: auto auto 0;
     }
     .speaker-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: -1px; }
     .speaker-tag {
@@ -140,7 +170,7 @@
       letter-spacing: 1px; background: var(--panel-bg); border: 1px solid var(--panel-border); border-bottom: none;
     }
     .emotion-tag {
-      font-size: 12px; color: var(--text-muted); background: rgba(15,23,42,0.75);
+      font-size: 12px; color: var(--text-muted); background: rgba(15,23,42,0.85);
       padding: 4px 10px; border-radius: 6px; margin-bottom: 6px;
     }
 
@@ -196,9 +226,11 @@
 
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); } 70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
     @media (max-width: 640px) {
-      .form-grid, .char-select-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .char-portrait-box { height: 170px; }
       .dialogue-container { padding: 0 12px 14px; }
-      .sprite-wrapper { height: 65vh; }
+      .character-stage { top: 82px; }
+      .sprite-wrapper { height: 95vh; }
     }
   </style>
 </head>
@@ -236,25 +268,22 @@
       <label>你想認識的同學</label>
       <div class="char-select-grid">
         <div class="char-option active-zhou" id="opt-zhou" onclick="selectCharacter('zhou')">
-          <img class="char-avatar" src="images/M_neutral closed.png" alt="周予文" onerror="this.style.display='none'">
-          <div class="char-info">
-            <h3>周予文 <span class="char-tag">男｜視傳大三</span></h3>
-            <div class="char-desc">
-              <strong>個性：</strong>理性、嘴硬、觀察力強<br>
-              <strong>興趣：</strong>攝影、音樂、深夜散步<br>
-              <strong>特質：</strong>面冷內熱、在意細節，不太主動但熟悉後會有幽默感。
-            </div>
+          <div class="char-portrait-box">
+            <img src="images/M_neutral closed.png" alt="周予文">
+          </div>
+          <div class="char-name-bar">
+            <span class="name">周予文</span>
+            <span class="char-tag">男性同學</span>
           </div>
         </div>
+
         <div class="char-option" id="opt-shen" onclick="selectCharacter('shen')">
-          <img class="char-avatar" src="images/F_smile closed.png" alt="沈柔" onerror="this.style.display='none'">
-          <div class="char-info">
-            <h3>沈柔 <span class="char-tag">女｜心理大三</span></h3>
-            <div class="char-desc">
-              <strong>個性：</strong>開朗、細膩、獨立<br>
-              <strong>興趣：</strong>咖啡、閱讀、音樂<br>
-              <strong>特質：</strong>看起來好親近，但心裡有自己的界線，熟了會接梗捉弄人。
-            </div>
+          <div class="char-portrait-box">
+            <img src="images/F_smile closed.png" alt="沈柔">
+          </div>
+          <div class="char-name-bar">
+            <span class="name">沈柔</span>
+            <span class="char-tag">女性同學</span>
           </div>
         </div>
       </div>
@@ -337,7 +366,13 @@
 </div>
 
 <script>
-  // 精準對應你 images/ 資料夾內的 PNG 檔名（含 closed 閉嘴 與 open 張嘴雙版本）
+  // 三張場景背景圖路徑（可依你實際放進 images/ 的檔名與副檔名修改）
+  const BG_IMAGES = {
+    select: 'images/bg_select.png',
+    classroom: 'images/bg_classroom.png',
+    cafe: 'images/bg_cafe.png'
+  };
+
   const SPRITE_MAP = {
     zhou: {
       prefix: 'M',
@@ -345,7 +380,7 @@
       frown:   { closed: 'images/M_neutral frown.png',  open: 'images/M_neutral open.png' },
       sad:     { closed: 'images/M_sad closed.png',     open: 'images/M_sad open.png' },
       smile:   { closed: 'images/M_smile closed.png',   open: 'images/M_smile open.png' },
-      teasing: { closed: 'images/M_teasing open.png',   open: 'images/M_teasing open.png' } // 補齊 M_teasing
+      teasing: { closed: 'images/M_teasing open.png',   open: 'images/M_teasing open.png' }
     },
     shen: {
       prefix: 'F',
@@ -353,11 +388,12 @@
       frown:   { closed: 'images/F_neutral frown.png',  open: 'images/F_neutral open.png' },
       sad:     { closed: 'images/F_sad closed.png',     open: 'images/F_sad open.png' },
       smile:   { closed: 'images/F_smile closed.png',   open: 'images/F_smile open.png' },
-      teasing: { closed: 'images/F_teasing closed.png', open: 'images/F_teasing closed.png' } // 補齊 F_teasing
+      teasing: { closed: 'images/F_teasing closed.png', open: 'images/F_teasing closed.png' }
     }
   };
 
-  // 預載入所有立繪圖片，讓講話張閉嘴切換零延遲不閃爍
+  // 預載入立繪與背景圖
+  Object.values(BG_IMAGES).forEach(src => { new Image().src = src; });
   Object.values(SPRITE_MAP).forEach(charObj => {
     ['neutral', 'frown', 'sad', 'smile', 'teasing'].forEach(expr => {
       new Image().src = charObj[expr].closed;
@@ -371,6 +407,7 @@
       name: '周予文',
       color: '#38bdf8',
       bgClass: 'bg-classroom',
+      bgUrl: BG_IMAGES.classroom,
       chapter: '第一章｜意外的分組',
       openingNarration: '大學第一堂通識課，教授宣布這學期需要兩人一組完成期中專題。你正低頭整理平板上的資料，一道聲音突然從旁邊傳來。他單肩背著背包站在你的桌邊，視線掃過你桌上的草圖。',
       openingSpeech: '「同學，你有組員了嗎？如果你還沒有組員的話，要不要跟我一組？」',
@@ -389,6 +426,7 @@
       name: '沈柔',
       color: '#fb7185',
       bgClass: 'bg-cafe',
+      bgUrl: BG_IMAGES.cafe,
       chapter: '第一章｜咖啡廳的偶遇',
       openingNarration: '下午，你來到學校附近的咖啡廳，發現幾乎所有座位都坐滿了。只有靠窗的位置還有空位，但桌子的另一側坐著一名女生。她注意到你正站在旁邊東張西望，主動抬起頭，摘下耳機，把放在對面椅子上的背包拿起來。',
       openingSpeech: '「啊⋯同學，你是在找位置嗎？這裡沒人坐喔，你可以坐這裡。欸，你喜歡這間的咖啡嗎？我每次都點一樣的，有點喝膩了。對了，你也是這間學校的學生嗎？」',
@@ -423,7 +461,6 @@
     document.getElementById('opt-shen').className = 'char-option' + (charId === 'shen' ? ' active-shen' : '');
   }
 
-  // 將角色神情對應到你的 5 種 PNG 表情分類 (neutral / frown / sad / smile / teasing)
   function mapEmotionToExpr(emotion) {
     if (emotion.includes('吐槽') || emotion.includes('捉弄')) return 'teasing';
     if (emotion.includes('冷淡') || emotion.includes('界線') || emotion.includes('思考')) return 'frown';
@@ -432,7 +469,6 @@
     return 'neutral';
   }
 
-  // 播放立繪與說話張閉嘴動畫
   function animateSpriteSpeech(charId, emotion, speechLength) {
     if (talkTimer) clearInterval(talkTimer);
 
@@ -445,7 +481,6 @@
     imgEl.src = spriteSet.open;
     wrapper.classList.add('sprite-speaking');
 
-    // 依照台詞長度計算講話時間（最短 1.2 秒，最長 3.2 秒）
     const duration = Math.min(3200, Math.max(1200, speechLength * 55));
     let elapsed = 0;
     const step = 180;
@@ -455,7 +490,7 @@
       if (elapsed >= duration) {
         clearInterval(talkTimer);
         talkTimer = null;
-        imgEl.src = spriteSet.closed; // 講完話停在閉嘴表情
+        imgEl.src = spriteSet.closed;
         wrapper.classList.remove('sprite-speaking');
       } else {
         isOpen = !isOpen;
@@ -476,7 +511,11 @@
     const char = CHARACTERS[state.selectedChar];
     document.getElementById('setup-screen').style.display = 'none';
     document.getElementById('vn-screen').style.display = 'flex';
-    document.getElementById('scene-bg').className = 'scene-bg ' + char.bgClass;
+
+    const bgEl = document.getElementById('scene-bg');
+    bgEl.className = 'scene-bg ' + char.bgClass;
+    bgEl.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('${char.bgUrl}')`;
+
     document.getElementById('chapter-title').textContent = char.chapter;
 
     const speakerTag = document.getElementById('speaker-name');
