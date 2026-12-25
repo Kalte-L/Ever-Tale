@@ -20,149 +20,145 @@
 
     #app { width: 100%; height: 100%; position: relative; overflow: hidden; }
 
-    /* STEP 01 開局設定畫面（含選擇介面背景圖） */
+    /* STEP 01 開局設定畫面 */
     #setup-screen {
       position: absolute; inset: 0; z-index: 20;
       background-color: #0f172a;
-      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.75)), url('images/bg_select.png');
-      background-size: cover;
-      background-position: center;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.78)), url('images/bg_select.png');
+      background-size: cover; background-position: center;
       display: flex; justify-content: center; align-items: center; padding: 20px; overflow-y: auto;
     }
     .setup-card {
-      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--panel-border);
-      border-radius: 16px; max-width: 680px; width: 100%; padding: 26px 30px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6); backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.88); border: 1px solid var(--panel-border);
+      border-radius: 16px; max-width: 720px; width: 100%; max-height: 94vh; overflow-y: auto;
+      padding: 24px 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.65); backdrop-filter: blur(12px);
     }
-    .setup-header { border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; margin-bottom: 18px; }
+    .setup-header { border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; margin-bottom: 16px; }
     .setup-header h1 { font-size: 21px; letter-spacing: 1px; color: #e2e8f0; }
-    .setup-header p { font-size: 13px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+    .setup-header p { font-size: 13px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 13px; color: #cbd5e1; font-weight: 600; }
     input, select {
-      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px; padding: 9px 12px; color: #fff; font-size: 13px; outline: none;
     }
     input:focus, select:focus { border-color: #60a5fa; }
 
-    /* 純圖片角色選擇卡片（移除文字介紹） */
-    .char-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0; }
+    /* 純圖片角色選擇卡片 */
+    .char-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
     .char-option {
-      border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 14px; padding: 12px;
+      border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 14px; padding: 10px;
       cursor: pointer; transition: 0.22s; background: rgba(15, 23, 42, 0.6);
       display: flex; flex-direction: column; align-items: center; overflow: hidden;
     }
-    .char-option:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.45); }
-    .char-option.active-zhou { border-color: var(--accent-zhou); background: rgba(56, 189, 248, 0.15); box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
-    .char-option.active-shen { border-color: var(--accent-shen); background: rgba(251, 113, 133, 0.15); box-shadow: 0 0 20px rgba(251, 113, 133, 0.2); }
+    .char-option:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.45); }
+    .char-option.active-zhou { border-color: var(--accent-zhou); background: rgba(56, 189, 248, 0.15); box-shadow: 0 0 18px rgba(56, 189, 248, 0.2); }
+    .char-option.active-shen { border-color: var(--accent-shen); background: rgba(251, 113, 133, 0.15); box-shadow: 0 0 18px rgba(251, 113, 133, 0.2); }
 
     .char-portrait-box {
-      width: 100%; height: 220px; border-radius: 10px; overflow: hidden;
+      width: 100%; height: 200px; border-radius: 10px; overflow: hidden;
       background: radial-gradient(circle at center, rgba(51, 65, 85, 0.5), rgba(15, 23, 42, 0.8));
       display: flex; justify-content: center; align-items: flex-start;
     }
-    .char-portrait-box img {
-      width: 100%; height: 100%; object-fit: cover; object-position: top center;
-      user-select: none; -webkit-user-drag: none;
+    .char-portrait-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .char-name-bar { width: 100%; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+    .char-name-bar span.name { font-size: 15px; font-weight: bold; }
+    .char-tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.12); color: #e2e8f0; }
+
+    /* API 設定區塊 */
+    .api-setup-box {
+      background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 12px; padding: 14px; margin: 14px 0;
     }
-    .char-name-bar {
-      width: 100%; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px;
+    .api-setup-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .api-setup-header span { font-size: 14px; font-weight: bold; color: #93c5fd; }
+    .guide-toggle {
+      font-size: 12px; color: #fde047; background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35); padding: 4px 10px; border-radius: 6px; cursor: pointer;
     }
-    .char-name-bar span.name { font-size: 16px; font-weight: bold; letter-spacing: 1px; }
-    .char-tag { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,0.12); color: #e2e8f0; }
+    .api-guide-panel {
+      display: none; background: rgba(15, 23, 42, 0.85); border-radius: 8px; padding: 12px;
+      margin-bottom: 12px; font-size: 12px; color: #cbd5e1; line-height: 1.65; border-left: 3px solid #60a5fa;
+    }
+    .api-guide-panel a { color: #38bdf8; text-decoration: none; }
+    .api-guide-panel ul { padding-left: 18px; margin-top: 4px; }
+
+    .test-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-test {
+      padding: 7px 14px; border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .btn-test:hover { background: rgba(56, 189, 248, 0.28); }
+    .test-result { font-size: 12px; line-height: 1.4; }
+    .test-ok { color: #4ade80; }
+    .test-err { color: #f87171; }
+    .test-loading { color: #fde047; }
 
     .notice-box {
       background: rgba(250, 204, 21, 0.1); border-left: 3px solid #facc15;
-      padding: 10px 12px; font-size: 12px; color: #fef08a; border-radius: 4px; margin: 14px 0 18px; line-height: 1.5;
+      padding: 9px 12px; font-size: 12px; color: #fef08a; border-radius: 4px; margin: 12px 0 16px; line-height: 1.5;
     }
 
+    .btn-row { display: flex; gap: 10px; }
     .btn-start {
-      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      flex: 1; padding: 12px; border: none; border-radius: 10px;
       background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff;
-      font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s;
+      font-size: 15px; font-weight: bold; cursor: pointer;
     }
-    .btn-start:hover { filter: brightness(1.1); }
+    .btn-skip {
+      padding: 12px 18px; border: 1px solid rgba(148, 163, 184, 0.4); border-radius: 10px;
+      background: transparent; color: #cbd5e1; font-size: 13px; cursor: pointer;
+    }
 
     /* 視覺小說主畫面 */
     #vn-screen { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: space-between; }
-
-    /* 動態場景背景（支援教室與咖啡廳背景圖 + 保底漸層） */
     .scene-bg {
       position: absolute; inset: 0; z-index: 1;
-      background-size: cover; background-position: center;
-      transition: background-image 0.6s ease;
-    }
-    .bg-classroom {
-      background-color: #1e293b;
-      background-image: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('images/bg_classroom.png');
-    }
-    .bg-cafe {
-      background-color: #451a03;
-      background-image: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('images/bg_cafe.png');
+      background-size: cover; background-position: center; background-color: #1e293b;
+      transition: background-image 0.7s ease;
     }
 
-    /* 頂部狀態列 */
     .top-bar {
       position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 24px; background: linear-gradient(180deg, rgba(15,23,42,0.85), transparent);
+      padding: 12px 20px; background: linear-gradient(180deg, rgba(15,23,42,0.88), transparent); gap: 10px; flex-wrap: wrap;
     }
-    .chapter-badge {
+    .left-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .chapter-badge, .ai-status-badge {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
-      padding: 6px 14px; border-radius: 99px; font-size: 13px; letter-spacing: 0.5px;
+      padding: 6px 12px; border-radius: 99px; font-size: 12px;
     }
-    .status-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .scene-select {
+      background: var(--panel-bg); border: 1px solid var(--panel-border); color: #e2e8f0;
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    .status-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .relation-pill {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
-      padding: 6px 14px; border-radius: 99px; font-size: 13px; display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; display: flex; align-items: center; gap: 6px;
     }
     .icon-btn {
       background: var(--panel-bg); border: 1px solid var(--panel-border); color: #e2e8f0;
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; cursor: pointer;
     }
     .icon-btn:hover { background: rgba(51, 65, 85, 0.9); }
 
-    /* 中央角色立繪舞台（針對 1080x1920 直式全身圖調整：下移並對齊頭頂） */
     .character-stage {
-      position: absolute;
-      top: 56px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 5;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      pointer-events: none;
-      overflow: hidden;
+      position: absolute; top: 56px; left: 0; right: 0; bottom: 0; z-index: 5;
+      display: flex; justify-content: center; align-items: flex-start; pointer-events: none; overflow: hidden;
     }
     .sprite-wrapper {
-      height: 112vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      transform: translateY(12px);
-      transition: transform 0.3s ease;
+      height: 112vh; display: flex; justify-content: center; align-items: flex-start;
+      transform: translateY(12px); transition: transform 0.3s ease;
       filter: drop-shadow(0 14px 28px rgba(0,0,0,0.65));
     }
-    .sprite-wrapper img {
-      height: 100%;
-      width: auto;
-      max-width: 96vw;
-      object-fit: contain;
-      object-position: top center;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .sprite-speaking {
-      transform: translateY(4px) scale(1.015);
-    }
+    .sprite-wrapper img { height: 100%; width: auto; max-width: 96vw; object-fit: contain; object-position: top center; }
+    .sprite-speaking { transform: translateY(4px) scale(1.015); }
 
-    /* 底部視覺小說對話框 */
     .dialogue-container {
-      position: relative; z-index: 15; padding: 0 24px 22px; max-width: 960px; width: 100%; margin: auto auto 0;
+      position: relative; z-index: 15; padding: 0 24px 20px; max-width: 960px; width: 100%; margin: auto auto 0;
     }
     .speaker-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: -1px; }
     .speaker-tag {
@@ -173,64 +169,53 @@
       font-size: 12px; color: var(--text-muted); background: rgba(15,23,42,0.85);
       padding: 4px 10px; border-radius: 6px; margin-bottom: 6px;
     }
-
     .dialogue-box {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
-      border-radius: 0 14px 14px 14px; padding: 20px 24px; backdrop-filter: blur(14px);
+      border-radius: 0 14px 14px 14px; padding: 18px 22px; backdrop-filter: blur(14px);
       box-shadow: 0 16px 40px rgba(0,0,0,0.65);
     }
-    .narration-text {
-      font-size: 14px; color: #94a3b8; font-style: italic; margin-bottom: 8px; line-height: 1.6;
-    }
-    .speech-text {
-      font-size: 17px; line-height: 1.75; color: #f8fafc; min-height: 58px; margin-bottom: 16px;
-    }
+    .narration-text { font-size: 13.5px; color: #94a3b8; font-style: italic; margin-bottom: 6px; line-height: 1.55; }
+    .speech-text { font-size: 17px; line-height: 1.7; color: #f8fafc; min-height: 54px; margin-bottom: 14px; }
 
-    /* 玩家輸入區（打字 + 語音） */
-    .input-bar {
-      display: flex; gap: 10px; align-items: center; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 14px;
-    }
-    .input-bar input { flex: 1; font-size: 15px; padding: 11px 14px; }
+    .input-bar { display: flex; gap: 10px; align-items: center; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 12px; }
+    .input-bar input { flex: 1; font-size: 14px; padding: 10px 14px; }
     .mic-btn {
       background: rgba(51, 65, 85, 0.8); border: 1px solid var(--panel-border); color: #fff;
-      width: 44px; height: 44px; border-radius: 10px; cursor: pointer; font-size: 18px;
-      display: flex; justify-content: center; align-items: center; transition: 0.2s;
+      width: 42px; height: 42px; border-radius: 10px; cursor: pointer; font-size: 17px;
+      display: flex; justify-content: center; align-items: center;
     }
     .mic-btn.recording { background: #dc2626; animation: pulse 1.2s infinite; }
     .send-btn {
-      padding: 0 20px; height: 44px; border: none; border-radius: 10px;
+      padding: 0 20px; height: 42px; border: none; border-radius: 10px;
       background: #3b82f6; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer;
     }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    /* 快速回應提示詞 */
-    .quick-hints { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .quick-hints { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
     .hint-chip {
       font-size: 12px; color: #cbd5e1; background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 99px; cursor: pointer;
     }
-    .hint-chip:hover { background: rgba(255,255,255,0.14); }
 
-    /* 彈窗 */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 50;
       display: none; justify-content: center; align-items: center; padding: 20px;
     }
     .modal-card {
       background: #1e293b; border: 1px solid var(--panel-border); border-radius: 14px;
-      max-width: 540px; width: 100%; padding: 22px; max-height: 80vh; display: flex; flex-direction: column;
+      max-width: 520px; width: 100%; padding: 22px; max-height: 80vh; display: flex; flex-direction: column;
     }
-    .modal-card h3 { margin-bottom: 12px; font-size: 17px; }
+    .modal-card h3 { margin-bottom: 10px; font-size: 17px; }
+    .modal-card p { font-size: 13px; color: #cbd5e1; line-height: 1.65; margin-bottom: 12px; }
     .log-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin: 10px 0; padding-right: 6px; }
     .log-item { font-size: 13px; line-height: 1.5; padding: 8px 12px; border-radius: 8px; background: rgba(15,23,42,0.6); }
 
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); } 70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
-      .char-portrait-box { height: 170px; }
-      .dialogue-container { padding: 0 12px 14px; }
-      .character-stage { top: 82px; }
-      .sprite-wrapper { height: 95vh; }
+      .char-portrait-box { height: 155px; }
+      .dialogue-container { padding: 0 12px 12px; }
+      .character-stage { top: 96px; }
+      .sprite-wrapper { height: 92vh; }
     }
   </style>
 </head>
@@ -241,14 +226,14 @@
   <div id="setup-screen">
     <div class="setup-card">
       <div class="setup-header">
-        <h1>STEP 01｜建立你的大學新生身份</h1>
-        <p>剛進入大學的你，將因為選修課或校園生活與同學產生交集。你可以自由決定這段關係的走向。</p>
+        <h1>STEP 01｜建立身份與 AI 連線設定</h1>
+        <p>剛進入大學的你，將與同學展開自由對話。建議先測試 API 連線成功後再開始遊玩。</p>
       </div>
 
       <div class="form-grid">
         <div class="form-group">
           <label>你的角色名稱</label>
-          <input type="text" id="player-name" placeholder="例如：林默（留空預設為「你」）" maxlength="12">
+          <input type="text" id="player-name" placeholder="例如：林默（留空預設「你」）" maxlength="12">
         </div>
         <div class="form-group">
           <label>你的性別</label>
@@ -268,49 +253,119 @@
       <label>你想認識的同學</label>
       <div class="char-select-grid">
         <div class="char-option active-zhou" id="opt-zhou" onclick="selectCharacter('zhou')">
-          <div class="char-portrait-box">
-            <img src="images/M_neutral closed.png" alt="周予文">
+          <div class="char-portrait-box"><img src="images/M_neutral closed.png" alt="周予文"></div>
+          <div class="char-name-bar"><span class="name">周予文</span><span class="char-tag">男性同學</span></div>
+        </div>
+        <div class="char-option" id="opt-shen" onclick="selectCharacter('shen')">
+          <div class="char-portrait-box"><img src="images/F_smile closed.png" alt="沈柔"></div>
+          <div class="char-name-bar"><span class="name">沈柔</span><span class="char-tag">女性同學</span></div>
+        </div>
+      </div>
+
+      <!-- 通用 AI API 設定區 -->
+      <div class="api-setup-box">
+        <div class="api-setup-header">
+          <span>🤖 AI 對話引擎設定（僅存於你的瀏覽器）</span>
+          <button type="button" class="guide-toggle" onclick="toggleApiGuide()">📖 如何免費獲取 API？</button>
+        </div>
+
+        <div class="api-guide-panel" id="api-guide">
+          <strong>常見 AI API 獲取步驟（推薦免費額度高的 Gemini）：</strong>
+          <ul>
+            <li><strong>Google Gemini（推薦・免費）</strong>：前往 <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a> 建立 <code>AIzaSy...</code> 金鑰。目前推薦模型為 <code>gemini-3.5-flash-lite</code> 或 <code>gemini-4-hydrogen</code>（<code>2.5-flash</code> 已棄用）。</li>
+            <li><strong>OpenAI (ChatGPT)</strong>：前往 <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a> 建立金鑰。</li>
+            <li><strong>DeepSeek / OpenRouter / Groq</strong>：至各自後台建立金鑰，選擇對應服務商即可自動帶入網址。</li>
+          </ul>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>API 服務商</label>
+            <select id="setup-provider" onchange="onProviderChange('setup')">
+              <option value="gemini">Google Gemini（免費推薦）</option>
+              <option value="openai">OpenAI (ChatGPT)</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="groq">Groq</option>
+              <option value="custom">自訂 (OpenAI 相容 URL)</option>
+            </select>
           </div>
-          <div class="char-name-bar">
-            <span class="name">周予文</span>
-            <span class="char-tag">男性同學</span>
+          <div class="form-group">
+            <label>API Key（留空則用內建離線模式）</label>
+            <input type="password" id="setup-api-key" placeholder="貼上你的 API Key...">
+          </div>
+          <div class="form-group">
+            <label>模型名稱（Gemini 建議 3.5-flash-lite）</label>
+            <input type="text" id="setup-model" value="gemini-3.5-flash-lite">
+          </div>
+          <div class="form-group" id="setup-url-group" style="display:none;">
+            <label>自訂 Base URL（到 /v1 為止）</label>
+            <input type="text" id="setup-base-url" placeholder="https://api.example.com/v1">
           </div>
         </div>
 
-        <div class="char-option" id="opt-shen" onclick="selectCharacter('shen')">
-          <div class="char-portrait-box">
-            <img src="images/F_smile closed.png" alt="沈柔">
-          </div>
-          <div class="char-name-bar">
-            <span class="name">沈柔</span>
-            <span class="char-tag">女性同學</span>
-          </div>
+        <div class="test-bar">
+          <button type="button" class="btn-test" onclick="testApiConnection('setup')">🧪 測試 API 連線</button>
+          <span class="test-result" id="setup-test-result"></span>
         </div>
       </div>
 
       <div class="notice-box">
-        ⚠️ 您選擇的僅是與您產生互動的對象，不是指定的戀愛對象。您可以依照自己的喜好去選擇產生互動的角色，角色的性格、台詞、個人背景不會因您的性別而改變。
+        ⚠️ 您選擇的僅是與您產生互動的對象，不是指定的戀愛對象。角色的性格、台詞、個人背景不會因您的性別而改變。
       </div>
 
-      <button class="btn-start" onclick="startGame()">進入第一章劇情 →</button>
+      <div class="btn-row">
+        <button class="btn-start" onclick="handleStartClick(false)">儲存設定並進入遊戲 →</button>
+        <button class="btn-skip" onclick="handleStartClick(true)">略過 API，直接進入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 略過 API 體驗提醒彈窗 -->
+  <div class="modal-overlay" id="no-api-warning">
+    <div class="modal-card">
+      <h3>⚠️ 遊玩體驗提醒</h3>
+      <p>
+        你目前<strong>尚未填寫 AI API Key</strong>。<br><br>
+        如果直接進入遊戲，系統將切換為<strong>「內建預設腳本模式」</strong>：角色的回應會比較固定、無法真正理解你輸入的自由對話與上下文，遊玩體驗與串接真實 AI 會有明顯差別。<br><br>
+        你隨時可以在遊戲右上角的「AI 設定」補填金鑰。確定要先直接進入嗎？
+      </p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="icon-btn" onclick="toggleModal('no-api-warning', false)">返回填寫 API</button>
+        <button class="send-btn" onclick="toggleModal('no-api-warning', false); startGame();">了解差異，直接進入</button>
+      </div>
     </div>
   </div>
 
   <!-- 視覺小說主畫面 -->
   <div id="vn-screen">
-    <div class="scene-bg bg-classroom" id="scene-bg"></div>
+    <div class="scene-bg" id="scene-bg"></div>
 
     <div class="top-bar">
-      <div class="chapter-badge" id="chapter-title">第一章｜意外的分組</div>
+      <div class="left-badges">
+        <div class="chapter-badge" id="chapter-title">第一章｜意外的分組</div>
+        <div class="ai-status-badge" id="ai-status-badge">🟡 待機中</div>
+        <select class="scene-select" id="scene-switcher" onchange="changeScene(this.value)" title="切換場景背景">
+          <option value="classroom">🏫 教室</option>
+          <option value="cafe">☕ 咖啡廳</option>
+          <option value="library">📚 圖書館</option>
+          <option value="convenienceStoreInside">🏪 便利商店內</option>
+          <option value="convenienceStoreOutside">🌃 便利商店外</option>
+          <option value="street1">🚶 街道 1</option>
+          <option value="street2">🌆 街道 2</option>
+        </select>
+      </div>
+
       <div class="status-controls">
         <div class="relation-pill">
           <span id="relation-label">關係：普通同學</span>
           <span style="color:#64748b">|</span>
           <span id="affinity-score">契合度 50</span>
         </div>
-        <button class="icon-btn" onclick="toggleModal('log-modal', true)">對話紀錄</button>
-        <button class="icon-btn" onclick="toggleModal('api-modal', true)">AI 模式設定</button>
-        <button class="icon-btn" onclick="resetGame()">重選角色</button>
+        <button class="icon-btn" id="bgm-btn" onclick="toggleBgm()">🔊 BGM 開</button>
+        <button class="icon-btn" onclick="toggleModal('log-modal', true)">紀錄</button>
+        <button class="icon-btn" onclick="toggleModal('api-modal', true)">AI 設定</button>
+        <button class="icon-btn" onclick="resetGame()">重選</button>
       </div>
     </div>
 
@@ -348,97 +403,140 @@
     </div>
   </div>
 
-  <!-- AI 模式設定視窗 -->
+  <!-- 遊戲內 AI 模式設定視窗 -->
   <div class="modal-overlay" id="api-modal" onclick="if(event.target===this) toggleModal('api-modal', false)">
     <div class="modal-card">
       <h3>AI 對話引擎設定</h3>
-      <p style="font-size:13px; color:#cbd5e1; line-height:1.6; margin-bottom:12px;">
-        目前預設為<strong>「內建角色邏輯引擎（免金鑰、離線可玩）」</strong>。若你希望啟用完全自由的生成式對話，可貼上 Google Gemini API Key（僅保存在你的瀏覽器本地端）：
-      </p>
-      <input type="password" id="gemini-key" placeholder="貼上 AIzaSy... 開頭的 Gemini API Key">
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
-        <button class="icon-btn" onclick="clearApiKey()">切回內建引擎</button>
-        <button class="send-btn" style="height:36px" onclick="saveApiKey()">儲存設定</button>
+      <p>支援 Gemini（建議 <code>gemini-3.5-flash-lite</code> 或 <code>gemini-4-hydrogen</code>）、OpenAI、DeepSeek、OpenRouter、Groq。</p>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>服務商</label>
+        <select id="modal-provider" onchange="onProviderChange('modal')">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="custom">自訂 (OpenAI 相容 URL)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>API Key</label>
+        <input type="password" id="modal-api-key" placeholder="貼上 API Key...">
+      </div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>模型名稱</label>
+        <input type="text" id="modal-model">
+      </div>
+      <div class="form-group" id="modal-url-group" style="display:none; margin-bottom:10px;">
+        <label>自訂 Base URL</label>
+        <input type="text" id="modal-base-url" placeholder="https://api.example.com/v1">
+      </div>
+      <div class="test-bar" style="margin-bottom:10px;">
+        <button type="button" class="btn-test" onclick="testApiConnection('modal')">🧪 測試 API 連線</button>
+        <span class="test-result" id="modal-test-result"></span>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+        <button class="icon-btn" onclick="clearApiSettings()">切回內建離線模式</button>
+        <button class="send-btn" style="height:36px" onclick="saveModalApiSettings()">儲存設定</button>
       </div>
     </div>
   </div>
 
 </div>
 
+<audio id="bgm-player" loop preload="auto"></audio>
+
 <script>
-  // 三張場景背景圖路徑（可依你實際放進 images/ 的檔名與副檔名修改）
-  const BG_IMAGES = {
-    select: 'images/bg_select.png',
-    classroom: 'images/bg_classroom.png',
-    cafe: 'images/bg_cafe.png'
+  const IMAGE_DIR = 'images/';
+  const IMAGE_EXT = '.png';
+  const BGM_DIR = 'bgm/';
+  const BGM_EXT = '.mp3';
+
+  const BG_MAP = {
+    select: 'bg_select',
+    classroom: 'bg_classroom',
+    cafe: 'bg_cafe',
+    convenienceStoreInside: 'bg_convenienceStoreInside',
+    convenienceStoreOutside: 'bg_convenienceStoreOutside',
+    library: 'bg_library',
+    street1: 'bg_street1',
+    street2: 'bg_street2'
+  };
+
+  const BGM_MAP = {
+    chill:   'sunflower-stream cafe (chill, calm, comfy)',
+    fun:     'boba date-stream cafe (chill, fun, playful)',
+    rainy:   'rainy day-stream cafe (calm, comfy, melancholic)',
+    comedy:  'Pause Screen - Banjo Kazooie (comedy, confusion, boredom)',
+    sad:     'Midna_s Lament-Twilight Princess (sad, regret, melancholy)',
+    accept:  'No Salvation, No Angels-needy streamer overload (calm, regret, acceptance)'
   };
 
   const SPRITE_MAP = {
     zhou: {
-      prefix: 'M',
-      neutral: { closed: 'images/M_neutral closed.png', open: 'images/M_neutral open.png' },
-      frown:   { closed: 'images/M_neutral frown.png',  open: 'images/M_neutral open.png' },
-      sad:     { closed: 'images/M_sad closed.png',     open: 'images/M_sad open.png' },
-      smile:   { closed: 'images/M_smile closed.png',   open: 'images/M_smile open.png' },
-      teasing: { closed: 'images/M_teasing open.png',   open: 'images/M_teasing open.png' }
+      neutral:       { closed: 'M_neutral closed',       open: 'M_neutral open' },
+      frown:         { closed: 'M_neutral frown',        open: 'M_neutral open' },
+      sad:           { closed: 'M_sad closed',           open: 'M_sad open' },
+      smile:         { closed: 'M_smile closed',         open: 'M_smile open' },
+      teasing:       { closed: 'M_teasing closed',       open: 'M_teasing open' },
+      blush_neutral: { closed: 'M_blush neutral closed', open: 'M_blush neutral open' },
+      blush_frown:   { closed: 'M_blush neutral frown',  open: 'M_blush neutral open' },
+      blush_pout:    { closed: 'M_blush pout closed',    open: 'M_blush pout open' },
+      blush_smile:   { closed: 'M_blush smile closed',   open: 'M_blush smile open' },
+      blush_teasing: { closed: 'M_blush teasing closed', open: 'M_blush teasing open' }
     },
     shen: {
-      prefix: 'F',
-      neutral: { closed: 'images/F_neutral closed.png', open: 'images/F_neutral open.png' },
-      frown:   { closed: 'images/F_neutral frown.png',  open: 'images/F_neutral open.png' },
-      sad:     { closed: 'images/F_sad closed.png',     open: 'images/F_sad open.png' },
-      smile:   { closed: 'images/F_smile closed.png',   open: 'images/F_smile open.png' },
-      teasing: { closed: 'images/F_teasing closed.png', open: 'images/F_teasing closed.png' }
+      neutral:       { closed: 'F_neutral closed',       open: 'F_neutral open' },
+      frown:         { closed: 'F_neutral frown',        open: 'F_neutral open' },
+      sad:           { closed: 'F_sad closed',           open: 'F_sad open' },
+      smile:         { closed: 'F_smile closed',         open: 'F_smile open' },
+      teasing:       { closed: 'F_teasing closed',       open: 'F_teasing open' },
+      blush_neutral: { closed: 'F_blush neutral frown',  open: 'F_blush neutral open' },
+      blush_frown:   { closed: 'F_blush neutral frown',  open: 'F_blush neutral open' },
+      blush_pout:    { closed: 'F_blush pout closed',    open: 'F_blush pout open' },
+      blush_smile:   { closed: 'F_blush smile closed',   open: 'F_blush smile open' },
+      blush_teasing: { closed: 'F_blush teasing closed', open: 'F_blush teasing open' }
     }
   };
 
-  // 預載入立繪與背景圖
-  Object.values(BG_IMAGES).forEach(src => { new Image().src = src; });
-  Object.values(SPRITE_MAP).forEach(charObj => {
-    ['neutral', 'frown', 'sad', 'smile', 'teasing'].forEach(expr => {
-      new Image().src = charObj[expr].closed;
-      new Image().src = charObj[expr].open;
-    });
-  });
+  // 更新為 2026 年最新現役免費／常用模型
+  const PROVIDERS = {
+    gemini:     { model: 'gemini-3.5-flash-lite', url: '' },
+    openai:     { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1' },
+    deepseek:   { model: 'deepseek-chat', url: 'https://api.deepseek.com/v1' },
+    openrouter: { model: 'google/gemini-3.5-flash-lite', url: 'https://openrouter.ai/api/v1' },
+    groq:       { model: 'llama-3.3-70b-versatile', url: 'https://api.groq.com/openai/v1' },
+    custom:     { model: '', url: '' }
+  };
 
   const CHARACTERS = {
     zhou: {
       id: 'zhou',
       name: '周予文',
       color: '#38bdf8',
-      bgClass: 'bg-classroom',
-      bgUrl: BG_IMAGES.classroom,
+      defaultScene: 'classroom',
+      defaultBgm: 'chill',
       chapter: '第一章｜意外的分組',
       openingNarration: '大學第一堂通識課，教授宣布這學期需要兩人一組完成期中專題。你正低頭整理平板上的資料，一道聲音突然從旁邊傳來。他單肩背著背包站在你的桌邊，視線掃過你桌上的草圖。',
       openingSpeech: '「同學，你有組員了嗎？如果你還沒有組員的話，要不要跟我一組？」',
-      openingEmotion: '平靜觀察',
+      openingEmotion: '平靜',
       hints: ['「好啊，我剛好也還沒找到組員。」', '「你剛才在看我的草圖嗎？畫得很亂吧。」', '「可以，不過我對這門課其實不太熟。」'],
-      systemPrompt: `你現在扮演視覺小說角色「周予文」。
-基本資料：21歲，視覺傳達設計系大三。個性理性、嘴硬、觀察力強。興趣是攝影、音樂、深夜散步。社交上不太主動，但熟悉後會有幽默感。人物核心是「面冷內熱、在意細節」。
-互動規則：
-1. 絕對不會因為玩家的性別而改變台詞、態度或劇情走向。
-2. 玩家開玩笑時，你會冷靜吐槽回去；玩家心情不好時，你不會立刻說廉價的安慰話，而是先觀察細節再給出務實反應；玩家太熱情時，你會稍微不自在或嘴硬掩飾。
-3. 故事不預設必須戀愛，隨契合度變化可走向朋友、曖昧、普通同學或疏遠。
-4. 請用繁體中文回覆，格式必須嚴格為 JSON：{"narration":"簡短動作或神情描寫(30字內)","speech":"周予文的台詞(60字內)","emotion":"平靜|吐槽|不自在|在意|冷淡","affinityDelta":數字(-5到+6)}`
+      systemPrompt: `你現在扮演視覺小說角色「周予文」。21歲，視覺傳達設計系大三。個性理性、嘴硬、觀察力強。興趣攝影、音樂、深夜散步。面冷內熱、在意細節。絕對不會因玩家性別改變台詞與態度。
+請嚴格輸出 JSON：{"narration":"動作神情(30字內)","speech":"台詞(60字內)","emotion":"平靜|不悅|低落|微笑|吐槽|害羞|臉紅微笑|臉紅嘟嘴|臉紅吐槽","bgm":"chill|fun|rainy|comedy|sad|accept","scene":"classroom|cafe|library|convenienceStoreInside|convenienceStoreOutside|street1|street2","affinityDelta":整數(-5到+6)}`
     },
     shen: {
       id: 'shen',
       name: '沈柔',
       color: '#fb7185',
-      bgClass: 'bg-cafe',
-      bgUrl: BG_IMAGES.cafe,
+      defaultScene: 'cafe',
+      defaultBgm: 'fun',
       chapter: '第一章｜咖啡廳的偶遇',
       openingNarration: '下午，你來到學校附近的咖啡廳，發現幾乎所有座位都坐滿了。只有靠窗的位置還有空位，但桌子的另一側坐著一名女生。她注意到你正站在旁邊東張西望，主動抬起頭，摘下耳機，把放在對面椅子上的背包拿起來。',
       openingSpeech: '「啊⋯同學，你是在找位置嗎？這裡沒人坐喔，你可以坐這裡。欸，你喜歡這間的咖啡嗎？我每次都點一樣的，有點喝膩了。對了，你也是這間學校的學生嗎？」',
-      openingEmotion: '開朗友善',
+      openingEmotion: '微笑',
       hints: ['「謝謝！對，我是今年剛入學的新生。」', '「這間的拿鐵還不錯，你平時都點什麼？」', '「謝謝你讓位。」（保持禮貌距離）'],
-      systemPrompt: `你現在扮演視覺小說角色「沈柔」。
-基本資料：21歲，心理學系大三。個性開朗、細膩、獨立。興趣是咖啡、閱讀、音樂。社交上擅長聊天，但不會對所有人敞開心扉。人物核心是「看起來很好親近，但其實有自己的界線」。
-互動規則：
-1. 絕對不會因為玩家的性別而改變台詞、態度或劇情走向。
-2. 玩家分享日常時你會自然延伸話題；玩家開玩笑時你會接梗甚至反過來捉弄；若玩家態度冷淡或越界，你會禮貌維持界線，不會無條件熱情。
-3. 故事不預設必須戀愛，隨契合度變化可走向知心朋友、曖昧、普通同學或疏遠。
-4. 請用繁體中文回覆，格式必須嚴格為 JSON：{"narration":"簡短動作或神情描寫(30字內)","speech":"沈柔的台詞(65字內)","emotion":"開朗|捉弄|思考|界線|信任","affinityDelta":數字(-5到+6)}`
+      systemPrompt: `你現在扮演視覺小說角色「沈柔」。21歲，心理學系大三。個性開朗、細膩、獨立。興趣咖啡、閱讀、音樂。看似好親近但有自己的界線。絕對不會因玩家性別改變台詞與態度。
+請嚴格輸出 JSON：{"narration":"動作神情(30字內)","speech":"台詞(65字內)","emotion":"平靜|不悅|低落|微笑|捉弄|害羞|臉紅微笑|臉紅嘟嘴|臉紅吐槽","bgm":"chill|fun|rainy|comedy|sad|accept","scene":"cafe|library|classroom|convenienceStoreInside|convenienceStoreOutside|street1|street2","affinityDelta":整數(-5到+6)}`
     }
   };
 
@@ -449,11 +547,152 @@
     playerTrait: '',
     affinity: 50,
     turnCount: 0,
+    currentBgmKey: '',
+    bgmEnabled: true,
     history: [],
     isSending: false
   };
-
   let talkTimer = null;
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const cfg = getApiConfig();
+    document.getElementById('setup-provider').value = cfg.provider;
+    document.getElementById('setup-api-key').value = cfg.apiKey;
+    document.getElementById('setup-model').value = cfg.model || PROVIDERS[cfg.provider].model;
+    document.getElementById('setup-base-url').value = cfg.baseUrl || PROVIDERS[cfg.provider].url;
+    onProviderChange('setup', true);
+  });
+
+  function getApiConfig() {
+    let savedModel = localStorage.getItem('vn_api_model') || '';
+    if (savedModel === 'gemini-2.5-flash') savedModel = 'gemini-3.5-flash-lite';
+    return {
+      provider: localStorage.getItem('vn_api_provider') || 'gemini',
+      apiKey:   localStorage.getItem('vn_api_key') || '',
+      model:    savedModel || 'gemini-3.5-flash-lite',
+      baseUrl:  localStorage.getItem('vn_api_url') || ''
+    };
+  }
+
+  function onProviderChange(prefix, keepValues = false) {
+    const p = document.getElementById(`${prefix}-provider`).value;
+    document.getElementById(`${prefix}-url-group`).style.display = (p === 'custom') ? 'flex' : 'none';
+    if (!keepValues) {
+      document.getElementById(`${prefix}-model`).value = PROVIDERS[p].model;
+      document.getElementById(`${prefix}-base-url`).value = PROVIDERS[p].url;
+    }
+  }
+
+  function toggleApiGuide() {
+    const el = document.getElementById('api-guide');
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  // 🧪 測試 API 連線功能
+  async function testApiConnection(prefix) {
+    const provider = document.getElementById(`${prefix}-provider`).value;
+    const apiKey = document.getElementById(`${prefix}-api-key`).value.trim();
+    const model = document.getElementById(`${prefix}-model`).value.trim() || PROVIDERS[provider].model;
+    const baseUrl = document.getElementById(`${prefix}-base-url`).value.trim() || PROVIDERS[provider].url;
+    const resultEl = document.getElementById(`${prefix}-test-result`);
+
+    if (!apiKey) {
+      resultEl.className = 'test-result test-err';
+      resultEl.textContent = '❌ 請先貼上 API Key 再測試';
+      return;
+    }
+
+    resultEl.className = 'test-result test-loading';
+    resultEl.textContent = '⏳ 正在測試連線中...';
+    const startTime = Date.now();
+
+    try {
+      if (provider === 'gemini') {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: '請只回覆：OK' }] }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || `HTTP ${res.status}`);
+        }
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '收到回應';
+        resultEl.className = 'test-result test-ok';
+        resultEl.textContent = `✅ 連線成功！(${Date.now() - startTime}ms) 模型回覆：「${reply.slice(0, 15)}」`;
+      } else {
+        const url = baseUrl.replace(/\/$/, '') + '/chat/completions';
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: [{ role: 'user', content: '請只回覆：OK' }],
+            max_tokens: 10
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || `HTTP ${res.status}`);
+        }
+        const reply = data.choices?.[0]?.message?.content?.trim() || '收到回應';
+        resultEl.className = 'test-result test-ok';
+        resultEl.textContent = `✅ 連線成功！(${Date.now() - startTime}ms) 模型回覆：「${reply.slice(0, 15)}」`;
+      }
+    } catch (err) {
+      resultEl.className = 'test-result test-err';
+      resultEl.textContent = `❌ 連線失敗：${err.message}`;
+    }
+  }
+
+  function handleStartClick(isSkipBtn) {
+    const key = document.getElementById('setup-api-key').value.trim();
+    if (!isSkipBtn && key) {
+      localStorage.setItem('vn_api_provider', document.getElementById('setup-provider').value);
+      localStorage.setItem('vn_api_key', key);
+      localStorage.setItem('vn_api_model', document.getElementById('setup-model').value.trim());
+      localStorage.setItem('vn_api_url', document.getElementById('setup-base-url').value.trim());
+      startGame();
+    } else {
+      toggleModal('no-api-warning', true);
+    }
+  }
+
+  function saveModalApiSettings() {
+    localStorage.setItem('vn_api_provider', document.getElementById('modal-provider').value);
+    localStorage.setItem('vn_api_key', document.getElementById('modal-api-key').value.trim());
+    localStorage.setItem('vn_api_model', document.getElementById('modal-model').value.trim());
+    localStorage.setItem('vn_api_url', document.getElementById('modal-base-url').value.trim());
+    alert('已儲存 API 設定！');
+    toggleModal('api-modal', false);
+  }
+
+  function clearApiSettings() {
+    localStorage.removeItem('vn_api_key');
+    document.getElementById('modal-api-key').value = '';
+    document.getElementById('setup-api-key').value = '';
+    updateAiBadge(false, '已切回離線模式');
+    alert('已切回內建離線腳本模式。');
+    toggleModal('api-modal', false);
+  }
+
+  function updateAiBadge(isLive, detail = '') {
+    const badge = document.getElementById('ai-status-badge');
+    if (isLive) {
+      badge.textContent = '🟢 AI 連線中';
+      badge.style.color = '#4ade80';
+      badge.title = detail || '本次回覆由真實 AI 生成';
+    } else {
+      badge.textContent = '🟡 離線腳本';
+      badge.style.color = '#fde047';
+      badge.title = detail || '未填寫 API 或連線失敗，退回預設腳本';
+    }
+  }
 
   function selectCharacter(charId) {
     state.selectedChar = charId;
@@ -461,47 +700,72 @@
     document.getElementById('opt-shen').className = 'char-option' + (charId === 'shen' ? ' active-shen' : '');
   }
 
+  function changeScene(sceneKey) {
+    if (!BG_MAP[sceneKey]) return;
+    document.getElementById('scene-bg').style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('${IMAGE_DIR}${BG_MAP[sceneKey]}${IMAGE_EXT}')`;
+    document.getElementById('scene-switcher').value = sceneKey;
+  }
+
+  function playBgm(bgmKey) {
+    if (!BGM_MAP[bgmKey] || state.currentBgmKey === bgmKey) return;
+    state.currentBgmKey = bgmKey;
+    const audio = document.getElementById('bgm-player');
+    audio.src = encodeURI(`${BGM_DIR}${BGM_MAP[bgmKey]}${BGM_EXT}`);
+    audio.volume = 0.35;
+    if (state.bgmEnabled) audio.play().catch(() => {});
+  }
+
+  function toggleBgm() {
+    state.bgmEnabled = !state.bgmEnabled;
+    const audio = document.getElementById('bgm-player');
+    const btn = document.getElementById('bgm-btn');
+    if (state.bgmEnabled) { btn.textContent = '🔊 BGM 開'; audio.play().catch(() => {}); }
+    else { btn.textContent = '🔇 BGM 關'; audio.pause(); }
+  }
+
   function mapEmotionToExpr(emotion) {
+    if (emotion.includes('臉紅嘟嘴') || emotion.includes('嘟嘴')) return 'blush_pout';
+    if (emotion.includes('臉紅吐槽') || emotion.includes('臉紅捉弄')) return 'blush_teasing';
+    if (emotion.includes('臉紅微笑') || emotion.includes('心動') || emotion.includes('在意')) return 'blush_smile';
+    if (emotion.includes('害羞') || emotion.includes('不自在')) return 'blush_neutral';
     if (emotion.includes('吐槽') || emotion.includes('捉弄')) return 'teasing';
-    if (emotion.includes('冷淡') || emotion.includes('界線') || emotion.includes('思考')) return 'frown';
-    if (emotion.includes('難過') || emotion.includes('低落') || emotion.includes('憂鬱')) return 'sad';
-    if (emotion.includes('開朗') || emotion.includes('在意') || emotion.includes('信任') || emotion.includes('不自在')) return 'smile';
+    if (emotion.includes('不悅') || emotion.includes('冷淡') || emotion.includes('界線') || emotion.includes('皺眉')) return 'frown';
+    if (emotion.includes('低落') || emotion.includes('難過') || emotion.includes('遺憾')) return 'sad';
+    if (emotion.includes('微笑') || emotion.includes('開朗') || emotion.includes('信任')) return 'smile';
     return 'neutral';
   }
 
   function animateSpriteSpeech(charId, emotion, speechLength) {
     if (talkTimer) clearInterval(talkTimer);
-
     const expr = mapEmotionToExpr(emotion);
     const spriteSet = SPRITE_MAP[charId][expr] || SPRITE_MAP[charId].neutral;
+    const closedSrc = `${IMAGE_DIR}${spriteSet.closed}${IMAGE_EXT}`;
+    const openSrc = `${IMAGE_DIR}${spriteSet.open}${IMAGE_EXT}`;
+
     const imgEl = document.getElementById('sprite-img');
     const wrapper = document.getElementById('sprite-box');
-
     let isOpen = true;
-    imgEl.src = spriteSet.open;
+    imgEl.src = openSrc;
     wrapper.classList.add('sprite-speaking');
 
-    const duration = Math.min(3200, Math.max(1200, speechLength * 55));
+    const duration = Math.min(3000, Math.max(1100, speechLength * 55));
     let elapsed = 0;
-    const step = 180;
-
     talkTimer = setInterval(() => {
-      elapsed += step;
+      elapsed += 180;
       if (elapsed >= duration) {
         clearInterval(talkTimer);
         talkTimer = null;
-        imgEl.src = spriteSet.closed;
+        imgEl.src = closedSrc;
         wrapper.classList.remove('sprite-speaking');
       } else {
         isOpen = !isOpen;
-        imgEl.src = isOpen ? spriteSet.open : spriteSet.closed;
+        imgEl.src = isOpen ? openSrc : closedSrc;
       }
-    }, step);
+    }, 180);
   }
 
   function startGame() {
-    const nameInput = document.getElementById('player-name').value.trim();
-    state.playerName = nameInput || '你';
+    state.playerName = document.getElementById('player-name').value.trim() || '你';
     state.playerGender = document.getElementById('player-gender').value;
     state.playerTrait = document.getElementById('player-trait').value.trim();
     state.affinity = 50;
@@ -511,17 +775,17 @@
     const char = CHARACTERS[state.selectedChar];
     document.getElementById('setup-screen').style.display = 'none';
     document.getElementById('vn-screen').style.display = 'flex';
-
-    const bgEl = document.getElementById('scene-bg');
-    bgEl.className = 'scene-bg ' + char.bgClass;
-    bgEl.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.45)), url('${char.bgUrl}')`;
-
     document.getElementById('chapter-title').textContent = char.chapter;
 
     const speakerTag = document.getElementById('speaker-name');
     speakerTag.textContent = char.name;
     speakerTag.style.color = char.color;
 
+    const hasKey = !!getApiConfig().apiKey;
+    updateAiBadge(hasKey, hasKey ? '已設定 API Key' : '未填寫 API Key，使用內建腳本');
+
+    changeScene(char.defaultScene);
+    playBgm(char.defaultBgm);
     updateDialogueUI(char.openingNarration, char.openingSpeech, char.openingEmotion);
     renderHints(char.hints);
     updateRelationStatus();
@@ -532,6 +796,8 @@
 
   function resetGame() {
     if (talkTimer) clearInterval(talkTimer);
+    document.getElementById('bgm-player').pause();
+    state.currentBgmKey = '';
     document.getElementById('vn-screen').style.display = 'none';
     document.getElementById('setup-screen').style.display = 'flex';
   }
@@ -544,10 +810,8 @@
   }
 
   function renderHints(hints) {
-    const container = document.getElementById('quick-hints');
-    container.innerHTML = hints.map(h => `<span class="hint-chip" onclick="useHint('${h.replace(/'/g, "\\'")}')">${h}</span>`).join('');
+    document.getElementById('quick-hints').innerHTML = hints.map(h => `<span class="hint-chip" onclick="useHint('${h.replace(/'/g, "\\'")}')">${h}</span>`).join('');
   }
-
   function useHint(text) {
     document.getElementById('user-input').value = text;
     document.getElementById('user-input').focus();
@@ -561,7 +825,6 @@
     else if (a >= 54) label = '逐漸熟識的同學';
     else if (a <= 35) label = '產生誤會與疏遠';
     else if (a <= 44) label = '保持禮貌距離';
-
     document.getElementById('relation-label').textContent = '關係：' + label;
     document.getElementById('affinity-score').textContent = '契合度 ' + a;
   }
@@ -580,16 +843,18 @@
     state.history.push({ role: 'user', name: state.playerName, speech: text });
     renderLogs();
 
-    const apiKey = localStorage.getItem('gemini_api_key');
+    const cfg = getApiConfig();
     let result;
-
-    if (apiKey) {
-      result = await callGeminiAPI(apiKey, text);
+    if (cfg.apiKey) {
+      result = await callUnifiedAI(cfg, text);
     } else {
       await new Promise(r => setTimeout(r, 400));
       result = generateOfflineReply(text);
+      updateAiBadge(false, '未填寫 API Key，使用離線腳本');
     }
 
+    if (result.scene) changeScene(result.scene);
+    if (result.bgm) playBgm(result.bgm);
     state.affinity = Math.max(0, Math.min(100, state.affinity + (result.affinityDelta || 0)));
     updateRelationStatus();
     updateDialogueUI(result.narration, result.speech, result.emotion);
@@ -602,28 +867,56 @@
     inputEl.focus();
   }
 
-  async function callGeminiAPI(apiKey, userText) {
+  async function callUnifiedAI(cfg, userText) {
     const char = CHARACTERS[state.selectedChar];
-    const contextPrompt = `${char.systemPrompt}
-玩家名稱：${state.playerName}，玩家性別：${state.playerGender}（請注意：不要因性別改變態度），玩家自訂設定：${state.playerTrait || '無'}。
-目前契合度：${state.affinity}/100，對話回合數：${state.turnCount}。
-近期對話紀錄：
+    const prompt = `${char.systemPrompt}
+玩家：${state.playerName}（性別：${state.playerGender}，設定：${state.playerTrait || '無'}）
+目前契合度：${state.affinity}/100，回合：${state.turnCount}
+近期對話：
 ${state.history.slice(-6).map(m => `${m.name}：${m.speech}`).join('\n')}
 玩家最新回覆：${userText}`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: contextPrompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
-      });
-      const data = await res.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      return JSON.parse(rawText);
+      let rawText = '';
+      if (cfg.provider === 'gemini') {
+        const model = cfg.model || 'gemini-3.5-flash-lite';
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      } else {
+        const baseUrl = (cfg.baseUrl || PROVIDERS[cfg.provider].url).replace(/\/$/, '');
+        const res = await fetch(`${baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${cfg.apiKey}`
+          },
+          body: JSON.stringify({
+            model: cfg.model || PROVIDERS[cfg.provider].model,
+            messages: [{ role: 'user', content: prompt }],
+            response_format: { type: 'json_object' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        rawText = data.choices?.[0]?.message?.content || '';
+      }
+
+      // 安全擷取 JSON（防止模型多包一層 ```json 標記）
+      const cleanJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+      const parsed = JSON.parse(cleanJson);
+      updateAiBadge(true, `上次回覆由 ${cfg.provider} (${cfg.model}) 生成`);
+      return parsed;
     } catch (e) {
+      updateAiBadge(false, `API 錯誤：${e.message}（本次已退回離線腳本）`);
       return generateOfflineReply(userText);
     }
   }
@@ -634,108 +927,61 @@ ${state.history.slice(-6).map(m => `${m.name}：${m.speech}`).join('\n')}
     const isCold = input.length <= 4 || /隨便|不知道|喔|還好|不用|沒事/.test(input);
     const isSad = /累|難過|煩|壓力|焦慮|不會|搞砸|糟糕/.test(input);
     const isPassionate = /喜歡|一起|每天|好想|約|拜託|超想/.test(input);
-    const isInterest = /相機|攝影|咖啡|書|音樂|散步|系|課|專題/.test(input);
 
     if (isZhou) {
-      if (isCold) {
-        return { narration: '他挑了挑眉，單手插進口袋，語氣依然平淡。', speech: '「⋯⋯行吧，反正這堂課只是拿學分，各自把負責的部分做完就好。有事再傳訊息。」', emotion: '冷淡', affinityDelta: -3 };
-      }
-      if (isPassionate) {
-        return { narration: '他微微蹙眉別開視線，低頭看了一下手錶掩飾不自在。', speech: '「你講話都這麼直接的嗎⋯⋯先把期中專題的題目定下來再說，別想太多。」', emotion: '不自在', affinityDelta: 3 };
-      }
-      if (isSad) {
-        return { narration: '他沒有立刻開口，而是靜靜看了你兩秒，把桌上的筆記往你那邊推了一點。', speech: '「剛開學不適應很正常。這份架構我昨晚整理過了，你先看這部分，不會的再問我。」', emotion: '低落安慰', affinityDelta: 4 };
-      }
-      if (isJoke) {
-        return { narration: '他嘴角極輕微地勾了一下，隨即恢復面無表情。', speech: '「我看你對自己很有自信。希望你做報告的速度跟嘴上功夫一樣快。」', emotion: '吐槽', affinityDelta: 3 };
-      }
-      if (isInterest) {
-        return { narration: '聽到熟悉的話題，他眼神稍微專注了些，拉開旁邊的椅子坐下。', speech: '「你對這個也有研究？我平時晚上常帶相機在學校附近走走，視角跟白天完全不同。」', emotion: '在意', affinityDelta: 4 };
-      }
-      return { narration: '他點了點頭，順手拿出手機點開行事曆。', speech: `「嗯，就這麼決定吧，${state.playerName}。交換一下聯絡方式，這週找時間討論分工。」`, emotion: '平靜', affinityDelta: 2 };
+      if (isCold) return { narration: '他挑了挑眉，單手插進口袋，語氣平淡。', speech: '「⋯⋯行吧，各自把負責的部分做完就好。有事再說。」', emotion: '不悅', bgm: 'rainy', affinityDelta: -3 };
+      if (isPassionate) return { narration: '他的耳根微微泛紅，別開視線低頭看手錶。', speech: '「你講話都這麼直接的嗎⋯⋯先把題目定下來再說。」', emotion: '臉紅嘟嘴', bgm: 'fun', affinityDelta: 4 };
+      if (isSad) return { narration: '他靜靜看了你兩秒，把筆記推了過來。', speech: '「剛開學不適應很正常。這份架構先拿去看，不會再問我。」', emotion: '低落', bgm: 'sad', affinityDelta: 4 };
+      if (isJoke) return { narration: '他嘴角勾了一下，眼神帶著點無奈。', speech: '「我看你對自己很有自信。希望你做報告的速度跟嘴上功夫一樣快。」', emotion: '吐槽', bgm: 'comedy', affinityDelta: 3 };
+      return { narration: '他點了點頭，順手拿出手機點開行事曆。', speech: `「嗯，就這麼決定吧，${state.playerName}。交換聯絡方式，這週討論分工。」`, emotion: '平靜', bgm: 'chill', affinityDelta: 2 };
     } else {
-      if (isCold) {
-        return { narration: '她臉上的笑容收斂了些，禮貌地點點頭，重新拿起桌上的書。', speech: '「這樣啊，那我就不打擾你休息囉。有需要再跟我說。」', emotion: '界線', affinityDelta: -3 };
-      }
-      if (isJoke) {
-        return { narration: '她忍不住笑出聲，單手托著下巴看著你。', speech: '「欸，你這個人意外地很會接話耶。怎麼樣，要不要順便幫我決定下一杯要點什麼？」', emotion: '捉弄', affinityDelta: 4 };
-      }
-      if (isSad) {
-        return { narration: '她察覺到你的語氣不太對勁，放輕了說話的聲音。', speech: '「聽起來最近有點辛苦呢⋯⋯不用急著硬撐，偶爾在咖啡廳發個呆也是很重要的。」', emotion: '低落安慰', affinityDelta: 4 };
-      }
-      if (isInterest) {
-        return { narration: '她的眼睛亮了一下，身體微微前傾。', speech: '「真的嗎！我最近也剛好在看相關的書，這間店的冰滴配音樂其實超適合放空。」', emotion: '開朗', affinityDelta: 4 };
-      }
-      if (isPassionate) {
-        return { narration: '她微微一愣，隨即露出帶點玩味的微笑，卻巧妙保持了恰當的距離。', speech: '「哈哈，你真的很熱情耶。不過我們才剛認識，先從當個能聊得來的朋友開始吧？」', emotion: '界線', affinityDelta: 2 };
-      }
-      return { narration: '她輕輕攪拌著杯裡的咖啡，語氣輕鬆自然。', speech: `「很高興認識你呀，${state.playerName}。以後如果在學校遇到，記得跟我打聲招呼喔！」`, emotion: '開朗', affinityDelta: 3 };
+      if (isCold) return { narration: '她臉上的笑容收斂了些，禮貌地點點頭。', speech: '「這樣啊，那我就不打擾你休息囉。有需要再跟我說。」', emotion: '不悅', bgm: 'accept', affinityDelta: -3 };
+      if (isPassionate) return { narration: '她微微一愣，隨即露出帶點害羞又捉弄的微笑。', speech: '「哇，你這人講話好直接喔⋯⋯我們才剛認識耶！」', emotion: '臉紅吐槽', bgm: 'fun', affinityDelta: 4 };
+      if (isSad) return { narration: '她放輕了說話的聲音，靜靜陪著你。', speech: '「聽起來最近很辛苦呢⋯⋯偶爾在咖啡廳發個呆也是很重要的。」', emotion: '低落', bgm: 'rainy', affinityDelta: 4 };
+      if (isJoke) return { narration: '她忍不住笑出聲，托著下巴看著你。', speech: '「你這個人意外很會接話耶，要不要順便幫我決定下一杯點什麼？」', emotion: '捉弄', bgm: 'comedy', affinityDelta: 4 };
+      return { narration: '她輕輕攪拌著咖啡，語氣輕鬆自然。', speech: `「很高興認識你呀，${state.playerName}。在學校遇到記得打招呼喔！」`, emotion: '微笑', bgm: 'chill', affinityDelta: 3 };
     }
   }
 
-  let recognition = null;
-  let isRecording = false;
+  let recognition = null, isRecording = false;
   function toggleVoice() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      alert('你的瀏覽器不支援語音轉文字功能，建議使用最新版 Chrome 或 Edge 瀏覽器。');
-      return;
-    }
+    if (!SpeechRecognition) return alert('瀏覽器不支援語音轉文字，建議使用 Chrome 或 Edge。');
     if (!recognition) {
       recognition = new SpeechRecognition();
       recognition.lang = 'zh-TW';
       recognition.interimResults = false;
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const inputEl = document.getElementById('user-input');
-        inputEl.value = (inputEl.value ? inputEl.value + ' ' : '') + transcript;
+      recognition.onresult = (e) => {
+        const el = document.getElementById('user-input');
+        el.value = (el.value ? el.value + ' ' : '') + e.results[0][0].transcript;
       };
-      recognition.onend = () => {
-        isRecording = false;
-        document.getElementById('mic-btn').classList.remove('recording');
-      };
+      recognition.onend = () => { isRecording = false; document.getElementById('mic-btn').classList.remove('recording'); };
     }
-    if (isRecording) {
-      recognition.stop();
-    } else {
-      isRecording = true;
-      document.getElementById('mic-btn').classList.add('recording');
-      recognition.start();
-    }
+    if (isRecording) recognition.stop();
+    else { isRecording = true; document.getElementById('mic-btn').classList.add('recording'); recognition.start(); }
   }
 
   function toggleModal(id, show) {
     document.getElementById(id).style.display = show ? 'flex' : 'none';
     if (id === 'api-modal' && show) {
-      document.getElementById('gemini-key').value = localStorage.getItem('gemini_api_key') || '';
+      const cfg = getApiConfig();
+      document.getElementById('modal-provider').value = cfg.provider;
+      document.getElementById('modal-api-key').value = cfg.apiKey;
+      document.getElementById('modal-model').value = cfg.model || PROVIDERS[cfg.provider].model;
+      document.getElementById('modal-base-url').value = cfg.baseUrl || PROVIDERS[cfg.provider].url;
+      document.getElementById('modal-test-result').textContent = '';
+      onProviderChange('modal', true);
     }
   }
 
   function renderLogs() {
-    const list = document.getElementById('log-list');
-    list.innerHTML = state.history.map(item => `
+    document.getElementById('log-list').innerHTML = state.history.map(item => `
       <div class="log-item">
         <strong style="color:${item.role === 'user' ? '#93c5fd' : '#fca5a5'}">${item.name}</strong>：
         ${item.narration ? `<span style="color:#94a3b8;font-size:12px">(${item.narration})</span> ` : ''}
         ${item.speech}
       </div>
     `).join('');
-  }
-
-  function saveApiKey() {
-    const key = document.getElementById('gemini-key').value.trim();
-    if (key) {
-      localStorage.setItem('gemini_api_key', key);
-      alert('已儲存 Gemini API Key，接下來將使用真實 AI 進行自由對話！');
-    }
-    toggleModal('api-modal', false);
-  }
-
-  function clearApiKey() {
-    localStorage.removeItem('gemini_api_key');
-    document.getElementById('gemini-key').value = '';
-    alert('已切回內建離線角色引擎。');
-    toggleModal('api-modal', false);
   }
 </script>
 </body>
